@@ -1,6 +1,6 @@
-import type { Workspace, Mission, Agent, TimelineEntry, MissionStatus } from '../types';
+import type { Workspace, Mission, Agent, AgentStatus, TimelineEntry, MissionStatus } from '../types';
 
-export const apiBaseUrl = 'http://localhost:8080/api';
+export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
 
 const TOKEN_KEY = 'hivepilot_jwt_token';
 
@@ -114,6 +114,9 @@ export const sendAgentCommand = (missionId: string, agentId: string, command: st
     fetchApi<Agent>(`/missions/${missionId}/agents/${agentId}/command`, { method: 'POST', body: JSON.stringify({ command }) });
 export const updateAgentModel = (missionId: string, agentId: string, model: string) =>
     fetchApi<Agent>(`/missions/${missionId}/agents/${agentId}/model`, { method: 'PATCH', body: JSON.stringify({ model }) });
+// Matches AgentController PATCH /api/missions/{missionId}/agents/{agentId}/status
+export const updateAgentStatus = (missionId: string, agentId: string, status: AgentStatus) =>
+    fetchApi<Agent>(`/missions/${missionId}/agents/${agentId}/status`, { method: 'PATCH', body: JSON.stringify({ status }) });
 
 export const fetchTimeline = (workspaceId: string) => fetchApi<TimelineEntry[]>(`/workspaces/${workspaceId}/timeline`);
 

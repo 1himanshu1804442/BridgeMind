@@ -21,6 +21,7 @@ import java.util.function.Function;
 public class JwtService {
 
     private static final Logger log = LoggerFactory.getLogger(JwtService.class);
+    private static final String DEFAULT_DEV_SECRET = "default-dev-secret-key-that-is-at-least-256-bits-long-for-hs256";
 
     private final SecretKey signingKey;
     private final long expirationMs;
@@ -30,9 +31,26 @@ public class JwtService {
     public JwtService(
             @Value("${jwt.secret}") String secret,
             @Value("${jwt.expiration-ms}") long expirationMs) {
+        validateSecret(secret);
         this.signingKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         this.expirationMs = expirationMs;
         log.info("JwtService initialized with expiration={}ms", expirationMs);
+    }
+
+    // Warn loudly when the default dev secret is active, and fail fast in prod profiles.
+    private void validateSecret(String secret) {
+        if (secret == null || secret.isBlank()) {
+            throw new IllegalStateException("JWT secret must not be blank. Set JWT_SECRET environment variable.");
+        }
+        if (DEFAULT_DEV_SECRET.equals(secret)) {
+            String activeProfiles = System.getProperty("spring.profiles.active",
+                    System.getenv().getOrDefault("SPRING_PROFILES_ACTIVE", ""));
+            if (activeProfiles.contains("prod")) {
+                throw new IllegalStateException(
+                        "Refusing to start in prod profile with the default development JWT secret. Set JWT_SECRET.");
+            }
+            log.warn("Using default development JWT secret. Set JWT_SECRET before deploying to production.");
+        }
     }
 
     // Generates a JWT token with the user's email (username) as the subject.

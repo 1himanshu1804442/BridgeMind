@@ -1,7 +1,6 @@
 import React from 'react';
 import { 
   CheckCircle2, 
-  CircleDot, 
   Clock, 
   AlertCircle, 
   ArrowRight,

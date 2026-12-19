@@ -165,15 +165,31 @@ public class WorkspacePreviewService {
     }
 
     private String resolveMissionTitleForWorkspace(UUID workspaceId) {
-        if (workspaceId == null || missionRepository == null) {
+        if (workspaceId == null) {
             return "Roguelike Word-Spell Deckbuilder";
         }
-        try {
-            java.util.List<com.bridgemind.backend.mission.Mission> missions = missionRepository.findByWorkspaceId(workspaceId);
-            if (!missions.isEmpty()) {
-                return missions.get(missions.size() - 1).getTitle();
+        // Prefer the most recent mission title so the preview matches the active mission.
+        if (missionRepository != null) {
+            try {
+                java.util.List<com.bridgemind.backend.mission.Mission> missions = missionRepository.findByWorkspaceId(workspaceId);
+                if (!missions.isEmpty()) {
+                    return missions.get(missions.size() - 1).getTitle();
+                }
+            } catch (Exception ex) {
+                log.warn("Unable to resolve mission title for workspace {}: {}", workspaceId, ex.getMessage(), ex);
             }
-        } catch (Exception ignored) {}
+        }
+        // Fall back to the workspace name before using a generic default template.
+        if (workspaceRepository != null) {
+            try {
+                java.util.Optional<Workspace> workspace = workspaceRepository.findById(workspaceId);
+                if (workspace.isPresent() && workspace.get().getName() != null && !workspace.get().getName().isBlank()) {
+                    return workspace.get().getName();
+                }
+            } catch (Exception ex) {
+                log.warn("Unable to resolve workspace name for workspace {}: {}", workspaceId, ex.getMessage(), ex);
+            }
+        }
         return "Roguelike Word-Spell Deckbuilder";
     }
 }

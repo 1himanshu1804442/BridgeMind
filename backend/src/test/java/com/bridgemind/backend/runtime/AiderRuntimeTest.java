@@ -17,6 +17,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -71,7 +72,10 @@ public class AiderRuntimeTest {
         verify(repository).save(captor.capture());
         assertThat(captor.getValue().getStatus()).isEqualTo(RuntimeStatus.RUNNING);
 
-        // Let the async thread run briefly — it will hit an IOException because Docker isn't available
+        // Wait deterministically for the async worker to invoke provision() so Mockito strict stubbing
+        // never races with the background thread, and temp cleanup does not delete the dir too early.
+        verify(workspaceService, timeout(2000)).provision(workspaceId);
+        // Allow the background worker brief time to finish writing/failing docker start before deleting temp dir.
         Thread.sleep(100);
 
         // Clean up the temporary workspace directory

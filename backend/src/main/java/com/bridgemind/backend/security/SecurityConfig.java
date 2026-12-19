@@ -47,8 +47,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Auth endpoints must be publicly accessible for login/register
                         .requestMatchers("/api/auth/**").permitAll()
-                        // Healthcheck endpoint for Docker / orchestration
-                        .requestMatchers("/actuator/**").permitAll()
+                        // Healthcheck endpoints for Docker / orchestration (do not expose sensitive actuator endpoints)
+                        .requestMatchers("/actuator/health", "/actuator/info").permitAll()
                         // WebSocket endpoints need to be accessible (auth handled at WS level)
                         .requestMatchers("/ws/**").permitAll()
                         // Workspace live preview endpoint — accessible without auth for iframe preview

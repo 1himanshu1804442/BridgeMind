@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { fetchAgents, sendAgentCommand, updateAgentModel } from '../services/api';
+import { fetchAgents, sendAgentCommand, updateAgentModel, updateAgentStatus } from '../services/api';
+import type { AgentStatus } from '../types';
 
 export const useAgents = (missionId: string | null) => {
     return useQuery({
@@ -35,8 +36,8 @@ export const useUpdateAgentModel = () => {
 export const useUpdateAgentStatus = () => {
     const queryClient = useQueryClient();
     return useMutation({
-        mutationFn: ({ missionId, agentId, status }: { missionId: string; agentId: string; status: any }) =>
-            import('../services/api').then(m => m.updateAgentStatus(missionId, agentId, status)),
+        mutationFn: ({ missionId, agentId, status }: { missionId: string; agentId: string; status: AgentStatus }) =>
+            updateAgentStatus(missionId, agentId, status),
         onSuccess: (_, variables) => {
             queryClient.invalidateQueries({ queryKey: ['agents', variables.missionId] });
         },

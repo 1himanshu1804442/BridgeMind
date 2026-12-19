@@ -3,6 +3,7 @@
 # 🧠 BridgeMind
 ### The Autonomous Development Environment (ADE) & Multi-Agent Swarm Orchestrator
 
+[![CI](https://github.com/1himanshu1804442/BridgeMind/actions/workflows/ci.yml/badge.svg)](https://github.com/1himanshu1804442/BridgeMind/actions/workflows/ci.yml)
 [![Java 21](https://img.shields.io/badge/Java-21-orange.svg?style=flat-square&logo=openjdk)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-brightgreen.svg?style=flat-square&logo=springboot)](https://spring.io/projects/spring-boot)
 [![React 19](https://img.shields.io/badge/React-19-blue.svg?style=flat-square&logo=react)](https://react.dev/)

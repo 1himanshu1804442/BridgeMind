@@ -15,7 +15,6 @@ import {
   Check
 } from 'lucide-react';
 import { useWorkspaceStore } from '../../../store/workspaceStore';
-import { useWorkspaceFiles } from '../../../hooks/useWorkspaceFiles';
 
 type ViewportMode = 'desktop' | 'tablet' | 'mobile';
 
@@ -30,8 +29,6 @@ export function LivePreview({ selectedFile: initialSelectedFile }: LivePreviewPr
   const [activeTab, setActiveTab] = useState<'preview' | 'code' | 'git' | 'tests'>('preview');
   const [selectedFile, setSelectedFile] = useState<string>(initialSelectedFile || 'game.js');
   const [isCopied, setIsCopied] = useState(false);
-
-  const { data: fileTree } = useWorkspaceFiles(activeWorkspaceId);
 
   // Determine current active preview URL
   const previewUrl = activeWorkspaceId 

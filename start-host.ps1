@@ -1,11 +1,11 @@
-# BridgeMind Native Host Mode Runner
+﻿# BridgeMind Native Host Mode Runner
 Write-Host "======================================================================" -ForegroundColor Cyan
 Write-Host "🚀 Starting BridgeMind in Native Host Mode (Direct Windows CLI Access)" -ForegroundColor Green
 Write-Host "======================================================================" -ForegroundColor Cyan
 
 $bridgeMindRoot = $PSScriptRoot
 if (-not $bridgeMindRoot) {
-    $bridgeMindRoot = "C:\Users\hy180\BridgeMind"
+    $bridgeMindRoot = (Get-Location).Path
 }
 
 Write-Host "`n1. Ensuring PostgreSQL and Redis are running in Docker..." -ForegroundColor Yellow
